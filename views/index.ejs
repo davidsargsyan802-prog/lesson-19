@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <title>Profile</title>
+</head>
+<body>
+    <div class="profile-card">
+        <h2>User Profile</h2>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <span>Name:</span>
+                <p><%= user.name %></p>
+            </div>
+
+            <div class="info-item">
+                <span>Age:</span>
+                <p><%= user.age %></p>
+            </div>
+
+            <div class="info-item">
+                <span>Email:</span>
+                <p><%= user.email %></p>
+            </div>
+
+            <div class="info-item">
+                <span>Password:</span>
+                <p><%= user.password %></p>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <form action="/logout" method="POST">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
