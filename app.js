@@ -5,10 +5,9 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
-var reg = require('./routes/register');
-var login = require('./routes/login');
-var logout = require('./routes/logout');
-
+const auth = require('./routes/auth');
+const IndexService = require('./service/indexService');
+const AuthService = require('./service/Auth.service');
 var app = express();
 
 require('dotenv').config();
@@ -25,10 +24,14 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.locals.services = {
+  user : new IndexService(),
+  auth : new AuthService()
+}
+
 app.use('/', indexRouter);
-app.use('/', reg);
-app.use('/', login);
-app.use('/', logout);
+app.use('/', auth);
+
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
